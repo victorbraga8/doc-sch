@@ -1,5 +1,3 @@
-'use client'
-
 import {
     Card,
     CardDescription,
@@ -14,8 +12,17 @@ import {
 import LoginForm from "@/components/form/auth/login"
 import RegisterForm from "@/components/form/auth/register"
 import Image from "next/image"
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation"
 
-export default function AuthtenticationPage() {
+const AuthtenticationPage = async () => {
+    const session = await auth.api.getSession({
+        headers: await headers(),
+    })
+    if (session) {
+        redirect("/dashboard")
+    }
     return (
         <div className="flex w-full max-w-sm flex-col gap-6">
             <Tabs defaultValue="login">
@@ -47,3 +54,6 @@ export default function AuthtenticationPage() {
         </div>
     )
 }
+
+
+export default AuthtenticationPage;
