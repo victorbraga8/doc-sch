@@ -25,9 +25,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-950`}
       >
-        {children}
+        <div className="flex justify-center items-center align-middle mx-auto h-screen">
+          {children}
+        </div>
       </body>
     </html>
   );

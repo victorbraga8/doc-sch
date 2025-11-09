@@ -1,0 +1,59 @@
+'use client'
+
+import { Button } from "@/components/ui/button"
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card"
+import {
+    Tabs,
+    TabsContent,
+    TabsList,
+    TabsTrigger,
+} from "@/components/ui/tabs"
+import z from "zod"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import LoginForm from "@/components/form/auth/login"
+import RegisterForm from "@/components/form/auth/register"
+import Image from "next/image"
+
+export default function AuthtenticationPage() {
+
+
+
+    return (
+        <div className="flex w-full max-w-sm flex-col gap-6">
+            <Tabs defaultValue="login">
+                <TabsList>
+                    <TabsTrigger value="login">Login</TabsTrigger>
+                    <TabsTrigger value="register">Register</TabsTrigger>
+                </TabsList>
+                <TabsContent value="login">
+                    <Card>
+                        <CardHeader className="flex items-center justify-center">
+                            <CardDescription>
+                                <Image src="/logo-doc.png" height={120} width={120} alt="logo" />
+                            </CardDescription>
+                        </CardHeader>
+                        <LoginForm />
+                    </Card>
+                </TabsContent>
+                <TabsContent value="register">
+                    <Card>
+                        <CardHeader className="flex items-center justify-center">
+                            <CardDescription>
+                                <Image src="/logo-doc.png" height={120} width={120} alt="logo" />
+                            </CardDescription>
+                        </CardHeader>
+                        <RegisterForm />
+                    </Card>
+                </TabsContent>
+            </Tabs>
+        </div>
+    )
+}
