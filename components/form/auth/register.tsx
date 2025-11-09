@@ -16,6 +16,7 @@ import {
 import z from "zod"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { authClient } from "./auth-client"
 
 export default function RegisterForm() {
 
@@ -33,10 +34,15 @@ export default function RegisterForm() {
             password: ""
         },
     })
-
-    function onSubmit(values: z.infer<typeof registerSchema>) {
-        console.log("Values: ", values)
+    async function onSubmit(values: z.infer<typeof registerSchema>) {
+        await authClient.signUp.email({
+            name: values.name,
+            email: values.email,
+            password: values.password,
+            callbackURL: '/dashboard',
+        });
     }
+
 
     return (
         <>

@@ -16,6 +16,7 @@ import {
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import z from "zod"
+import { authClient } from "./auth-client"
 
 export default function LoginForm() {
 
@@ -34,6 +35,11 @@ export default function LoginForm() {
 
     function onSubmit(values: z.infer<typeof loginSchema>) {
         console.log("Values: ", values)
+        authClient.signIn.email({
+            email: values.email,
+            password: values.password,
+
+        })
     }
 
     return (

@@ -1,10 +1,10 @@
 import { relations } from "drizzle-orm";
 import { integer, pgTable, uuid, varchar, text, timestamp, time, pgEnum, boolean } from "drizzle-orm/pg-core";
 
-export const usersTable = pgTable("users", {
+export const usersTable = pgTable("user", {
     id: text("id").primaryKey(),
     name: varchar({ length: 255 }).notNull(),
-    age: integer().notNull(),
+    age: integer("age").default(0),
     email: varchar({ length: 255 }).notNull().unique(),
     emailVerified: boolean("email_verified").default(false).notNull(),
     image: text("image"),
@@ -160,3 +160,15 @@ export const verification = pgTable("verification", {
         .$onUpdate(() => /* @__PURE__ */ new Date())
         .notNull(),
 });
+
+export const schema = {
+    usersTable,
+    clinicsTable,
+    doctorsTable,
+    patientsTable,
+    appointmentsTable,
+    usersToClinic,
+    account,
+    session,
+    verification,
+};
