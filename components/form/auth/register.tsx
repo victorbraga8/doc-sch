@@ -19,6 +19,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { authClient } from "../../../lib/auth-client"
 import { LoaderCircle } from 'lucide-react';
 import { useRouter } from "next/navigation"
+import { toast } from "sonner"
 
 
 export default function RegisterForm() {
@@ -45,6 +46,14 @@ export default function RegisterForm() {
         }, {
             onSuccess: () => {
                 router.push('/dashboard');
+            },
+            onError: (ctx) => {
+                console.log("Ctx: ", ctx)
+                if (ctx.error.code === "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL") {
+                    toast.error("E-mail já utilizado")
+                    return
+                }
+
             }
         }
         );
