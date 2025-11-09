@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,6 +30,7 @@ export default function RootLayout({
       >
         <div className="flex justify-center items-center align-middle mx-auto h-screen">
           {children}
+          <Toaster richColors theme="light" position="top-center" />
         </div>
       </body>
     </html>

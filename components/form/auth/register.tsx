@@ -16,10 +16,13 @@ import {
 import z from "zod"
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { authClient } from "./auth-client"
+import { authClient } from "../../../lib/auth-client"
+import { LoaderCircle } from 'lucide-react';
+import { useRouter } from "next/navigation"
+
 
 export default function RegisterForm() {
-
+    const router = useRouter();
     const registerSchema = z.object({
         name: z.string().trim().min(1, { message: "Nome é obrigatorio" }),
         email: z.string().trim().email({ message: 'Email inválido' }),
@@ -39,8 +42,12 @@ export default function RegisterForm() {
             name: values.name,
             email: values.email,
             password: values.password,
-            callbackURL: '/dashboard',
-        });
+        }, {
+            onSuccess: () => {
+                router.push('/dashboard');
+            }
+        }
+        );
     }
 
 
@@ -50,6 +57,7 @@ export default function RegisterForm() {
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                         <FormField
+
                             control={form.control}
                             name="name"
                             render={({ field }) => (
@@ -92,7 +100,11 @@ export default function RegisterForm() {
                         </div>
 
                         <CardFooter className="flex flex-row justify-center items-center">
-                            <Button type="submit">Register</Button>
+                            <Button type="submit" disabled={form.formState.isSubmitting}>
+                                {
+                                    form.formState.isSubmitting ? (<LoaderCircle className="animate-spin mr-2 w-4 h-4" />) : 'Register'
+                                }
+                            </Button>
                         </CardFooter>
                     </form>
                 </Form>

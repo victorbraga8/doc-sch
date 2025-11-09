@@ -16,10 +16,13 @@ import {
 import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import z from "zod"
-import { authClient } from "./auth-client"
+import { authClient } from "../../../lib/auth-client"
+import { useRouter } from "next/navigation"
+import { toast } from "sonner"
+import { LoaderCircle } from "lucide-react"
 
 export default function LoginForm() {
-
+    const router = useRouter();
     const loginSchema = z.object({
         email: z.string().trim().email({ message: 'Email inválido' }),
         password: z.string().trim().min(1, { message: 'Senha é obrigatorio' })
@@ -33,12 +36,18 @@ export default function LoginForm() {
         },
     })
 
-    function onSubmit(values: z.infer<typeof loginSchema>) {
-        console.log("Values: ", values)
-        authClient.signIn.email({
+    async function onSubmit(values: z.infer<typeof loginSchema>) {
+        await authClient.signIn.email({
             email: values.email,
             password: values.password,
 
+        }, {
+            onSuccess: () => {
+                router.push('/dashboard');
+            },
+            onError: () => {
+                toast.error("Verifique os seus dados.")
+            }
         })
     }
 
@@ -73,8 +82,12 @@ export default function LoginForm() {
                                 </FormItem>
                             )}
                         />
-                        <CardFooter className="flex flex-row justify-center items-center mt-auto">
-                            <Button type="submit">Login</Button>
+                        <CardFooter className="flex flex-row justify-center items-center">
+                            <Button type="submit" disabled={form.formState.isSubmitting}>
+                                {
+                                    form.formState.isSubmitting ? (<LoaderCircle className="animate-spin mr-2 w-4 h-4" />) : 'Login'
+                                }
+                            </Button>
                         </CardFooter>
                     </form>
                 </Form>
