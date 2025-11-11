@@ -1,13 +1,24 @@
+import { configureStore, type ThunkAction, type Action } from "@reduxjs/toolkit";
+import sessionReducer from "./sessionSlice";
 
-import { configureStore } from '@reduxjs/toolkit'
-import sessionReducer from './sessionSlice'
+export interface RootState {
+    session: any;
+}
 
-export const store = configureStore({
-    reducer: {
-        session: sessionReducer,
-    },
-    devTools: process.env.NODE_ENV !== 'production',
-})
+export function makeStore(preloadedState?: Partial<RootState>) {
+    return configureStore({
+        reducer: {
+            session: sessionReducer,
+        },
+        preloadedState,
+    });
+}
 
-export type RootState = ReturnType<typeof store.getState>
-export type AppDispatch = typeof store.dispatch
+export type AppStore = ReturnType<typeof makeStore>;
+export type AppDispatch = AppStore["dispatch"];
+export type AppThunk<ReturnType = void> = ThunkAction<
+    ReturnType,
+    RootState,
+    unknown,
+    Action<string>
+>;

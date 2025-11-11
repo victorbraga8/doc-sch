@@ -33,16 +33,18 @@ export default async function RootLayout({
     headers: await headers(),
   })
 
+  const initialSession = session
+
   return (
     <html lang="pt-BR">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-950`}>
-        {/* <StoreProvider initialSession={session}> */}
-        <NavBar session={session} />
-        <div className="flex justify-center items-center align-middle mx-auto h-screen">
-          {children}
-          <Toaster richColors theme="light" position="top-center" />
-        </div>
-        {/* </StoreProvider> */}
+        <StoreProvider initialSession={initialSession}>
+          <NavBar />
+          <div className="flex justify-center items-center align-middle mx-auto h-screen">
+            {children}
+            <Toaster richColors theme="light" position="top-center" />
+          </div>
+        </StoreProvider>
       </body>
     </html>
   );

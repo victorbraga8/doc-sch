@@ -1,6 +1,5 @@
-// src/store/sessionSlice.ts
-import { authClient } from '@/lib/auth-client'
 import { createSlice, PayloadAction, createAsyncThunk } from '@reduxjs/toolkit'
+import { redirect } from 'next/navigation'
 
 export type SessionUser = {
     id: string
@@ -8,15 +7,18 @@ export type SessionUser = {
     email?: string | null
     image?: string | null
     role?: string | null
+    createdAt?: string | Date | null
+    updatedAt?: string | Date | null
+    expiresAt?: string | Date | null
 }
 
 export type SessionType = {
     session: {
         id: string
         userId: string
-        createdAt: Date
-        updatedAt: Date
-        expiresAt: Date
+        createdAt?: string | Date | null
+        updatedAt?: string | Date | null
+        expiresAt?: string | Date | null
         token: string
         ipAddress?: string | null
         userAgent?: string | null
@@ -46,7 +48,9 @@ export const sessionSlice = createSlice({
 export const { setSession, clearSession } = sessionSlice.actions
 export default sessionSlice.reducer
 
-export const logout = createAsyncThunk('session/logout', async (_, { dispatch }) => {
-    await authClient.signOut()
-    dispatch(clearSession())
-})
+export const logout = () => (dispatch: any) => {
+    dispatch(clearSession());
+    redirect("/authentication");
+};
+
+

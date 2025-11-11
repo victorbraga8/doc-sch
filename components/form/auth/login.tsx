@@ -22,10 +22,11 @@ import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { LoaderCircle } from "lucide-react"
 import { useAppDispatch } from "@/app/store/hooks"
+import { SessionType, setSession } from "@/app/store/sessionSlice"
 
 export default function LoginForm() {
     const router = useRouter();
-    // const dispatch = useAppDispatch()
+    const dispatch = useAppDispatch()
     const loginSchema = z.object({
         email: z.string().trim().email({ message: 'Email inválido' }),
         password: z.string().trim().min(1, { message: 'Senha é obrigatorio' })
@@ -45,9 +46,23 @@ export default function LoginForm() {
             password: values.password,
 
         }, {
-            onSuccess: async () => {
-                // await dispatch(setSession())
-                router.push('/dashboard');
+            onSuccess: async (ctx) => {
+                const sessionData = ctx.data as SessionType;
+                if (sessionData) {
+
+                    let cleneadsessionData = {
+                        ...sessionData,
+                        user: {
+                            ...sessionData.user,
+                            createdAt: String(sessionData?.user?.createdAt),
+                            updatedAt: String(sessionData?.user?.updatedAt),
+                            expiresAt: String(sessionData?.user?.expiresAt)
+                        }
+                    };
+
+                    await dispatch(setSession(cleneadsessionData))
+                    router.push('/dashboard');
+                }
             },
             onError: () => {
                 toast.error("Verifique os seus dados.")
