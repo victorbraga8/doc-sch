@@ -21,9 +21,11 @@ import { authClient } from "../../../lib/auth-client"
 import { useRouter } from "next/navigation"
 import { toast } from "sonner"
 import { LoaderCircle } from "lucide-react"
+import { useAppDispatch } from "@/app/store/hooks"
 
 export default function LoginForm() {
     const router = useRouter();
+    // const dispatch = useAppDispatch()
     const loginSchema = z.object({
         email: z.string().trim().email({ message: 'Email inválido' }),
         password: z.string().trim().min(1, { message: 'Senha é obrigatorio' })
@@ -43,7 +45,8 @@ export default function LoginForm() {
             password: values.password,
 
         }, {
-            onSuccess: () => {
+            onSuccess: async () => {
+                // await dispatch(setSession())
                 router.push('/dashboard');
             },
             onError: () => {
