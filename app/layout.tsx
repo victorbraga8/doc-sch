@@ -7,6 +7,8 @@ import NavBar from "@/components/nav";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import StoreProvider from "./store/storeProvider";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/sidebar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,13 +39,12 @@ export default async function RootLayout({
 
   return (
     <html lang="pt-BR">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-gray-950`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} antialiased `}>
         <StoreProvider initialSession={initialSession}>
-          <NavBar />
-          <div className="flex justify-center items-center align-middle mx-auto h-screen">
+          {/* <NavBar /> */}
+          <main>
             {children}
-            <Toaster richColors theme="light" position="top-center" />
-          </div>
+          </main>
         </StoreProvider>
       </body>
     </html>
