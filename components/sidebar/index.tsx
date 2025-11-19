@@ -1,8 +1,10 @@
-import { Calendar, Home, Inbox, Search, Settings } from "lucide-react"
+'use client'
+import { Calendar, ChevronUp, Home, Inbox, Search, Settings, User2 } from "lucide-react"
 
 import {
     Sidebar,
     SidebarContent,
+    SidebarFooter,
     SidebarGroup,
     SidebarGroupContent,
     SidebarGroupLabel,
@@ -10,6 +12,9 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../ui/dropdown-menu"
+import SignOut from "@/app/(protected)/dashboard/sign-out-button"
+import { useAppSelector } from "@/app/store/hooks"
 
 // Menu items.
 const items = [
@@ -41,11 +46,15 @@ const items = [
 ]
 
 export function AppSidebar() {
+
+    const session = useAppSelector((s) => s.session.value)
+    const name = session?.user?.name || "Sem nome";
+    const clinic = session?.user?.clinic.clinic || "Sem clínica";
     return (
         <Sidebar>
             <SidebarContent>
                 <SidebarGroup>
-                    <SidebarGroupLabel>Application</SidebarGroupLabel>
+                    <SidebarGroupLabel>Application - {name} - {clinic.name}</SidebarGroupLabel>
                     <SidebarGroupContent>
                         <SidebarMenu>
                             {items.map((item) => (
@@ -59,8 +68,41 @@ export function AppSidebar() {
                                 </SidebarMenuItem>
                             ))}
                         </SidebarMenu>
+                        <SignOut />
                     </SidebarGroupContent>
                 </SidebarGroup>
+                {/* <SidebarFooter>
+                    <SidebarMenu>
+                        <SidebarMenuItem>
+                            <DropdownMenu>
+                                <DropdownMenuTrigger asChild>
+                                    <SidebarMenuButton>
+                                        <User2 /> Username
+                                        <ChevronUp className="ml-auto" />
+                                    </SidebarMenuButton>
+                                </DropdownMenuTrigger>
+                                <DropdownMenuContent
+                                    side="top"
+                                    className="w-[--radix-popper-anchor-width]"
+                                >
+                                    <SignOut />
+                                    <DropdownMenuItem>
+
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem>
+                                        <span>Account</span>
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem>
+                                        <span>Billing</span>
+                                    </DropdownMenuItem>
+                                    <DropdownMenuItem>
+                                        <span>Sign out</span>
+                                    </DropdownMenuItem>
+                                </DropdownMenuContent>
+                            </DropdownMenu>
+                        </SidebarMenuItem>
+                    </SidebarMenu>
+                </SidebarFooter> */}
             </SidebarContent>
         </Sidebar>
     )
