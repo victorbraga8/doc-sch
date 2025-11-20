@@ -30,7 +30,7 @@ export default function RegisterForm() {
             .email({ message: 'Use a valid email address' })
             .trim()
             .nonempty({ message: 'Email is required' }),
-        password: z.string().trim().nonempty({ message: "Password is required" }).min(6, { message: "Minimum length is 6" })
+        password: z.string().trim().nonempty({ message: "Password is required" }).min(8, { message: "Minimum length is 8" })
     })
 
     const form = useForm<z.infer<typeof registerSchema>>({

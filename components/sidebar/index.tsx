@@ -12,7 +12,6 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../ui/dropdown-menu"
 import SignOut from "@/app/(protected)/dashboard/sign-out-button"
 import { useAppSelector } from "@/app/store/hooks"
 

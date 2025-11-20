@@ -1,10 +1,7 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-
 import { eq } from "drizzle-orm";
-
-import NavBar from "@/components/nav";
 import { db } from "@/app/db";
 import { usersToClinic } from "@/app/db/schema";
 
@@ -20,12 +17,11 @@ const dashboard = async () => {
     if ((await clinics).length === 0) {
         redirect("/clinic")
     }
-    console.log("Session: ", session)
+
     return (
         <>
             <div className="">
-
-                <div className="w-full">
+                <div className="w-full mx-auto h-screen flex justify-center text-white">
                     <h1>Dashboard Page</h1>
                 </div>
             </div>

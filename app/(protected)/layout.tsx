@@ -11,7 +11,7 @@ export default async function ProtectedLayout({
     return (
         <SidebarProvider>
             <AppSidebar />
-            <main>
+            <main className="overflow-hidden">
                 <SidebarTrigger className="absolute" />
                 <div className="w-screen overflow-hidden  bg-slate-700 h-full">
                     {children}
