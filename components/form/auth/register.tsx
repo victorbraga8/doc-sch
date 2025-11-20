@@ -25,9 +25,12 @@ import { toast } from "sonner"
 export default function RegisterForm() {
     const router = useRouter();
     const registerSchema = z.object({
-        name: z.string().trim().min(1, { message: "Nome é obrigatorio" }),
-        email: z.string().trim().email({ message: 'Email inválido' }),
-        password: z.string().trim().min(1, { message: 'Senha é obrigatorio' })
+        name: z.string().trim().nonempty({ message: 'Name is required' }).min(1, { message: "Name must have at least 3 letters" }).regex(/^[A-Za-zÀ-ÿ\s]+$/, { message: "Use only letters for username" }),
+        email: z
+            .email({ message: 'Use a valid email address' })
+            .trim()
+            .nonempty({ message: 'Email is required' }),
+        password: z.string().trim().nonempty({ message: "Password is required" }).min(6, { message: "Minimum length is 6" })
     })
 
     const form = useForm<z.infer<typeof registerSchema>>({
@@ -59,14 +62,12 @@ export default function RegisterForm() {
         );
     }
 
-
     return (
         <>
             <CardContent className="grid gap-6 h-72">
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                         <FormField
-
                             control={form.control}
                             name="name"
                             render={({ field }) => (
@@ -107,12 +108,11 @@ export default function RegisterForm() {
                                 )}
                             />
                         </div>
-
                         <CardFooter className="flex flex-row justify-center items-center">
                             <Button type="submit" disabled={form.formState.isSubmitting}>
                                 {
-                                    form.formState.isSubmitting ? (<LoaderCircle className="animate-spin mr-2 w-4 h-4" />) : 'Register'
-                                }
+                                    form.formState.isSubmitting && (<LoaderCircle className="animate-spin w-4 h-4" />)
+                                } Register
                             </Button>
                         </CardFooter>
                     </form>

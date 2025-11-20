@@ -28,8 +28,8 @@ export default function LoginForm() {
     const router = useRouter();
     const dispatch = useAppDispatch()
     const loginSchema = z.object({
-        email: z.string().trim().email({ message: 'Email inválido' }),
-        password: z.string().trim().min(1, { message: 'Senha é obrigatorio' })
+        email: z.email({ message: 'Use a valid email address' }).trim().nonempty({ message: 'Email is required' }),
+        password: z.string().trim().nonempty({ message: 'Password is required' })
     })
 
     const form = useForm<z.infer<typeof loginSchema>>({
@@ -50,7 +50,7 @@ export default function LoginForm() {
                 const sessionData = ctx.data as SessionType;
                 if (sessionData) {
 
-                    let cleneadsessionData = {
+                    const cleneadsessionData = {
                         ...sessionData,
                         user: {
                             ...sessionData.user,
@@ -104,8 +104,8 @@ export default function LoginForm() {
                         <CardFooter className="flex flex-row justify-center items-center">
                             <Button type="submit" disabled={form.formState.isSubmitting}>
                                 {
-                                    form.formState.isSubmitting ? (<LoaderCircle className="animate-spin mr-2 w-4 h-4" />) : 'Login'
-                                }
+                                    form.formState.isSubmitting && (<LoaderCircle className="animate-spin w-4 h-4" />)
+                                } Login
                             </Button>
                         </CardFooter>
                     </form>
