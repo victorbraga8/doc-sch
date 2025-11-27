@@ -1,3 +1,5 @@
+'use client'
+import { db } from "@/app/db"
 import RegisterClinic from "@/components/form/clinic/register"
 import { Button } from "@/components/ui/button"
 import {
@@ -10,23 +12,36 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
+import { useState } from "react"
 
-export default function ClinicPage() {
+interface Dialog {
+    open: boolean
+}
+
+export default function ClinicPage({ open }: Dialog) {
+    const [isOpen, setIsOpen] = useState<boolean>(false);
+    // const clinics = await db.query.
     return (
-        <Dialog open>
-            <form>
-                <DialogContent className="sm:max-w-[425px]">
-                    <DialogHeader>
-                        <DialogTitle>Create your first Clinic</DialogTitle>
-                        <DialogDescription>
-                            Create your first clinic and start now.
-                        </DialogDescription>
-                    </DialogHeader>
-                    <RegisterClinic />
-                </DialogContent>
-            </form>
-        </Dialog>
+        <>
+            <div className="mx-auto my-auto flex flex-row w-2xl items-center justify-center top-auto">
+                <Button variant="outline" onClick={() => setIsOpen(!isOpen)}>Open Dialog</Button>
+            </div>
+            <Dialog open={isOpen || open}>
+                <form>
+                    <DialogContent className="sm:max-w-[425px]">
+                        <DialogHeader>
+                            <DialogTitle>Create your first Clinic</DialogTitle>
+                            <DialogDescription>
+                                Create your first clinic and start now.
+                            </DialogDescription>
+                        </DialogHeader>
+
+                        <RegisterClinic />
+                        <Button variant="destructive" onClick={() => setIsOpen(!isOpen)}>Close Dialog</Button>
+                    </DialogContent>
+                </form>
+            </Dialog>
+
+        </>
     )
 }

@@ -23,23 +23,8 @@ const items = [
         icon: Home,
     },
     {
-        title: "Inbox",
-        url: "#",
-        icon: Inbox,
-    },
-    {
-        title: "Calendar",
-        url: "#",
-        icon: Calendar,
-    },
-    {
-        title: "Search",
-        url: "#",
-        icon: Search,
-    },
-    {
-        title: "Settings",
-        url: "#",
+        title: "Clinic",
+        url: "/clinic",
         icon: Settings,
     },
 ]
@@ -48,7 +33,7 @@ export function AppSidebar() {
 
     const session = useAppSelector((s) => s.session.value)
     const name = session?.user?.name || "Sem nome";
-    const clinic = session?.user?.clinic.clinic || "Sem clínica";
+    const clinic = session?.user?.clinic?.clinic || "Sem clínica";
     return (
         <Sidebar>
             <SidebarContent>
