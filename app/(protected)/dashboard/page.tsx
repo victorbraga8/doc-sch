@@ -15,7 +15,7 @@ const dashboard = async () => {
     const clinics = db.query.usersToClinic.findMany({ where: eq(usersToClinic.userId, session.user.id) })
 
     if ((await clinics).length === 0) {
-        redirect("/clinic")
+        redirect("/clinic?rc")
     }
 
     return (
