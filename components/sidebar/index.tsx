@@ -15,11 +15,10 @@ import {
 import SignOut from "@/app/(protected)/dashboard/sign-out-button"
 import { useAppSelector } from "@/app/store/hooks"
 
-// Menu items.
 const items = [
     {
         title: "Home",
-        url: "#",
+        url: "/dashboard",
         icon: Home,
     },
     {
@@ -30,7 +29,6 @@ const items = [
 ]
 
 export function AppSidebar() {
-
     const session = useAppSelector((s) => s.session.value)
     const name = session?.user?.name || "Sem nome";
     const clinic = session?.user?.clinic?.clinic || "Sem clínica";
@@ -38,7 +36,7 @@ export function AppSidebar() {
         <Sidebar>
             <SidebarContent>
                 <SidebarGroup>
-                    <SidebarGroupLabel>Application - {name} - {clinic.name}</SidebarGroupLabel>
+                    <SidebarGroupLabel className="text-sm">{name} - {clinic.name}</SidebarGroupLabel>
                     <SidebarGroupContent>
                         <SidebarMenu>
                             {items.map((item) => (
@@ -52,7 +50,6 @@ export function AppSidebar() {
                                 </SidebarMenuItem>
                             ))}
                         </SidebarMenu>
-                        <SignOut />
                     </SidebarGroupContent>
                 </SidebarGroup>
                 {/* <SidebarFooter>

@@ -22,10 +22,7 @@ export default function DialogClinic() {
 
   return (
     <>
-      <div className="mx-auto my-auto flex flex-row w-full ml-48 items-center top-auto">
-        <Button variant="secondary" onClick={() => setIsOpen(!isOpen)}><HeartPlus />Add Clinic</Button>
-      </div>
-
+      <Button variant="ghost" className="text-white" onClick={() => setIsOpen(!isOpen)}><HeartPlus />Add Clinic</Button>
       <Dialog open={isOpen}>
         <form>
           <DialogContent className="sm:max-w-[425px]">
