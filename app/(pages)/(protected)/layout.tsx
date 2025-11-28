@@ -10,12 +10,10 @@ export default async function ProtectedLayout({
     return (
         <SidebarProvider>
             <AppSidebar />
-            <main className="overflow-hidden">
+            <main className="flex flex-1 flex-col bg-slate-700">
+                <ActionBar />
                 <SidebarTrigger className="absolute text-white top-2 z-10" />
-                <div className="w-screen overflow-hidden  bg-slate-700 h-full">
-                    <ActionBar />
-                    {children}
-                </div>
+                {children}
             </main>
         </SidebarProvider>
     );
