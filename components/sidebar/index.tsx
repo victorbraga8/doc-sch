@@ -1,5 +1,5 @@
 'use client'
-import { Calendar, ChevronUp, Home, Inbox, Search, Settings, User2 } from "lucide-react"
+import { Calendar, ChevronUp, Home, Inbox, Search, Settings, Stethoscope, User2 } from "lucide-react"
 
 import {
     Sidebar,
@@ -12,14 +12,21 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import SignOut from "@/app/(protected)/dashboard/sign-out-button"
+
 import { useAppSelector } from "@/app/store/hooks"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 
 const items = [
     {
         title: "Home",
         url: "/dashboard",
         icon: Home,
+    },
+    {
+        title: "Doctors",
+        url: "/doctors",
+        icon: Stethoscope,
     },
     {
         title: "Clinic",
@@ -32,6 +39,7 @@ export function AppSidebar() {
     const session = useAppSelector((s) => s.session.value)
     const name = session?.user?.name || "Sem nome";
     const clinic = session?.user?.clinic?.clinic || "Sem clínica";
+    const pathName = usePathname();
     return (
         <Sidebar>
             <SidebarContent>
@@ -41,11 +49,11 @@ export function AppSidebar() {
                         <SidebarMenu>
                             {items.map((item) => (
                                 <SidebarMenuItem key={item.title}>
-                                    <SidebarMenuButton asChild>
-                                        <a href={item.url}>
+                                    <SidebarMenuButton asChild isActive={pathName === item.url}>
+                                        <Link href={item.url}>
                                             <item.icon />
                                             <span>{item.title}</span>
-                                        </a>
+                                        </Link>
                                     </SidebarMenuButton>
                                 </SidebarMenuItem>
                             ))}
