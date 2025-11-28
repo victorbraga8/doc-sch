@@ -1,12 +1,10 @@
 'use server'
 import { db } from "@/app/db"
-import ActionBar from "./action-bar";
 
 export async function List() {
   const res = await db.query.clinicsTable.findMany();
   return (
     <>
-      <ActionBar />
       <div className="flex flex-row ">
         <div className="w-screen text-white mx-auto text-center">
           <h1 className="font-bold text-2xl">
