@@ -2,7 +2,7 @@ import { PageContainer } from "@/app/types";
 
 export function PageHeader({ children }: PageContainer) {
   return (
-    <div className="bg-black w-full h-50 flex items-center flex-row justify-between space-y-5">
+    <div className="bg-gray-100 w-full h-50 flex items-center justify-between space-y-5 px-28 text-black">
       {children}
     </div>
   )
@@ -10,7 +10,7 @@ export function PageHeader({ children }: PageContainer) {
 
 export function PageHeaderContent({ children }: PageContainer) {
   return (
-    <div className="w-full h-auto">
+    <div className="flex flex-col justify-between gap-10">
       {children}
     </div>
   )
@@ -18,7 +18,7 @@ export function PageHeaderContent({ children }: PageContainer) {
 
 export function PageHeaderActions({ children }: PageContainer) {
   return (
-    <div className="w-full h-auto">
+    <div className="space-x-2">
       {children}
     </div>
   )

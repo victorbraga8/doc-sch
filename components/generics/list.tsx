@@ -6,7 +6,7 @@ export async function List() {
   return (
     <>
       <div className="flex flex-row ">
-        <div className="w-screen text-white mx-auto text-center">
+        <div className=" text-white mx-auto text-center">
           <h1 className="font-bold text-2xl">
             List Server
           </h1>
