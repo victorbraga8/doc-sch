@@ -22,7 +22,7 @@ const dashboard = async () => {
         <>
             <div className="">
                 <div className="w-full mx-auto h-screen flex justify-center text-white">
-                    <h1>Dashboard Page</h1>
+                    <h1 className="mt-12">Dashboard Page</h1>
                 </div>
             </div>
         </>

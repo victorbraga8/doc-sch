@@ -11,7 +11,7 @@ export default async function ProtectedLayout({
         <SidebarProvider>
             <AppSidebar />
             <main className="flex flex-1 flex-col bg-slate-700">
-                <ActionBar />
+                {/* <ActionBar /> */}
                 <SidebarTrigger className="absolute text-white top-2 z-10" />
                 {children}
             </main>

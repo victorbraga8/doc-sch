@@ -8,7 +8,6 @@ import { Input } from "@/components/ui/input"
 import {
     Form,
     FormControl,
-    FormDescription,
     FormField,
     FormItem,
     FormLabel,
@@ -59,7 +58,6 @@ export default function LoginForm() {
                             expiresAt: String(sessionData?.user?.expiresAt)
                         }
                     };
-
                     await dispatch(setSession(cleneadsessionData))
                     router.push('/dashboard');
                 }
