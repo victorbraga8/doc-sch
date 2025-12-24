@@ -1,5 +1,6 @@
 'use client'
-import RegisterClinic from "@/components/form/clinic/register"
+
+import { DialogBody } from "@/app/types";
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -12,9 +13,11 @@ import { HeartPlus } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
-export default function DialogClinic() {
+export default function DialogAction({ dialog }: { dialog: DialogBody[] }) {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const toggleRegister = useSearchParams().has('rc')
+
+  const DialogComponent = dialog[0]?.component
 
   useEffect(() => {
     setIsOpen(toggleRegister);
@@ -22,22 +25,25 @@ export default function DialogClinic() {
 
   return (
     <>
-      <Button variant="ghost" className="text-white" onClick={() => setIsOpen(!isOpen)}><HeartPlus />Add Clinic</Button>
-      <Dialog open={isOpen}>
-        <form>
-          <DialogContent className="sm:max-w-[425px]">
-            <DialogHeader>
-              <DialogTitle>Create your first Clinic</DialogTitle>
-              <DialogDescription>
-                Create your first clinic and start now.
-              </DialogDescription>
-            </DialogHeader>
-
-            <RegisterClinic />
-            <Button variant="destructive" onClick={() => setIsOpen(!isOpen)}>Close Dialog</Button>
-          </DialogContent>
-        </form>
-      </Dialog>
+      {dialog[0]?.title && (
+        <>
+          <Button variant="default" className="text-white" onClick={() => setIsOpen(!isOpen)}><HeartPlus />Add {dialog[0]?.title} </Button>
+          <Dialog open={isOpen}>
+            <form>
+              <DialogContent className="sm:max-w-[425px]">
+                <DialogHeader>
+                  <DialogTitle>{dialog[0]?.title} </DialogTitle>
+                  <DialogDescription>
+                    {dialog[0]?.description}
+                  </DialogDescription>
+                </DialogHeader>
+                {DialogComponent && <DialogComponent />}
+                <Button variant="destructive" onClick={() => setIsOpen(!isOpen)}>Close Dialog</Button>
+              </DialogContent>
+            </form>
+          </Dialog>
+        </>
+      )}
     </>
   )
 }

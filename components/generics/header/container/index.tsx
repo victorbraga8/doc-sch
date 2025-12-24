@@ -4,19 +4,22 @@ import { Button } from "@/components/ui/button";
 import { PageHeader, PageHeaderActions, PageHeaderContent } from "./page-container";
 import { HeaderContentContainer } from "@/app/types";
 import { usePathname } from "next/navigation";
+import DialogAction from "../../dialog";
+import { clinicPageHeader } from "@/app/provider/data";
 
 export default function HeaderContainer({ content }: { content: HeaderContentContainer }) {
   return (
     <>
       <PageHeader>
         <PageHeaderContent>
-          <span className="capitalize">Doc Shc | {usePathname().replace("/", "")}</span>
+          <span className="capitalize text-gray-500 font-semibold">Doc Shc | {usePathname().replace("/", "")}</span>
           <div>
-            <h1 className="text-2xl">{content.title}</h1>
+            <h1 className="text-2xl font-bold text-gray-700">{content.title}</h1>
             <span className="text-sm">{content.description}</span>
           </div>
         </PageHeaderContent>
         <PageHeaderActions>
+          <DialogAction dialog={clinicPageHeader.dialog || []} />
           {content?.actions && Object.values(content.actions).map((action, i) => {
             return (
               <Button key={i} onClick={action.method}>{action.name}</Button>

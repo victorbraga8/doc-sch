@@ -18,7 +18,7 @@ export function PageHeaderContent({ children }: PageContainer) {
 
 export function PageHeaderActions({ children }: PageContainer) {
   return (
-    <div className="space-x-2">
+    <div className="space-x-2 flex">
       {children}
     </div>
   )
