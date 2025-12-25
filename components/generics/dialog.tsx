@@ -27,7 +27,7 @@ export default function DialogAction({ dialog }: { dialog: DialogBody[] }) {
     <>
       {dialog[0]?.title && (
         <>
-          <Button variant="default" className="text-white" onClick={() => setIsOpen(!isOpen)}><HeartPlus />Add {dialog[0]?.title} </Button>
+          <Button variant="default" className="text-white" onClick={() => setIsOpen(!isOpen)}><HeartPlus />Add {dialog[0]?.buttonTitle} </Button>
           <Dialog open={isOpen}>
             <form>
               <DialogContent className="sm:max-w-[425px]">

@@ -27,5 +27,15 @@ export const clinicPageHeader: HeaderContentContainer = {
   actions: [
     { name: 'Clinic Button', method: temp }, { name: 'Filter', method: temp }
   ],
-
+  dialog: [
+    {
+      title: 'Create a clinic',
+      description: 'Create or edit your clinic',
+      component: RegisterClinic,
+      buttonTitle: 'Clinic'
+    }
+  ],
 }
+
+export const dataProvider = { doctor: { ...doctorPageHeader }, clinic: { ...clinicPageHeader } }
+console.log('Data Provider: ', dataProvider)

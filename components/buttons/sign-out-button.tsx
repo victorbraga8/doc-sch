@@ -10,7 +10,7 @@ import { redirect } from "next/navigation";
 export default function SignOut() {
     const dispatch = useAppDispatch()
     return (
-        <Button className=" pr-48 text-white" variant="ghost" onClick={() => authClient.signOut({
+        <Button className=" pr-48 text-white" variant="default" onClick={() => authClient.signOut({
             fetchOptions: {
                 onSuccess: async () => {
                     await dispatch(logout())

@@ -5,7 +5,7 @@ import { PageHeader, PageHeaderActions, PageHeaderContent } from "./page-contain
 import { HeaderContentContainer } from "@/app/types";
 import { usePathname } from "next/navigation";
 import DialogAction from "../../dialog";
-import { clinicPageHeader } from "@/app/provider/data";
+import SignOut from "@/components/buttons/sign-out-button";
 
 export default function HeaderContainer({ content }: { content: HeaderContentContainer }) {
   return (
@@ -19,7 +19,8 @@ export default function HeaderContainer({ content }: { content: HeaderContentCon
           </div>
         </PageHeaderContent>
         <PageHeaderActions>
-          <DialogAction dialog={clinicPageHeader.dialog || []} />
+          <SignOut />
+          <DialogAction dialog={content.dialog || []} />
           {content?.actions && Object.values(content.actions).map((action, i) => {
             return (
               <Button key={i} onClick={action.method}>{action.name}</Button>

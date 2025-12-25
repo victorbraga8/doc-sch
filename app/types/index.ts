@@ -22,3 +22,4 @@ export interface HeaderContentContainer {
   actions?: HeaderAction[];
   dialog?: DialogBody[];
 }
+

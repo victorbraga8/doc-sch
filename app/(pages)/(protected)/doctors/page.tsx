@@ -1,13 +1,11 @@
 'use client'
 import { doctorPageHeader } from "@/app/provider/data";
-import DialogAction from "@/components/generics/dialog";
-import HeaderContainer from "@/components/generics/header/container";
+import HeaderWrapper from "@/components/generics/header/container/header-wrapper";
 
 export default function DoctorsPage() {
   return (
     <>
-      <HeaderContainer content={doctorPageHeader} />
-      <DialogAction dialog={doctorPageHeader.dialog || []} />
+      <HeaderWrapper />
     </>
   )
 }

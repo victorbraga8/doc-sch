@@ -1,6 +1,7 @@
 'use client'
-import { clinicPageHeader } from "@/app/provider/data";
+
 import HeaderContainer from ".";
+import { clinicPageHeader } from "@/app/provider/data";
 
 export default function HeaderWrapper() {
   return (
