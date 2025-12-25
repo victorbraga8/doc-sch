@@ -1,5 +1,6 @@
-import { HeaderContentContainer } from "@/app/types";
+import { dp, HeaderContentContainer } from "@/app/types";
 import RegisterClinic from "@/components/form/clinic/register"
+import { Home, Settings, Stethoscope } from "lucide-react";
 
 const temp = () => {
   console.log('Temp Function')
@@ -37,5 +38,23 @@ export const clinicPageHeader: HeaderContentContainer = {
   ],
 }
 
-export const dataProvider = { doctor: { ...doctorPageHeader }, clinic: { ...clinicPageHeader } }
-console.log('Data Provider: ', dataProvider)
+export const dataProvider: dp = { doctors: { ...doctorPageHeader }, clinics: { ...clinicPageHeader } }
+
+export const items = [
+  {
+    title: "Home",
+    url: "/dashboard",
+    icon: Home,
+  },
+  {
+    title: "Doctors",
+    url: "/doctors",
+    icon: Stethoscope,
+  },
+  {
+    title: "Clinics",
+    url: "/clinics",
+    icon: Settings,
+  },
+]
+

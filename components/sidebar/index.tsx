@@ -1,5 +1,4 @@
 'use client'
-import { Calendar, ChevronUp, Home, Inbox, Search, Settings, Stethoscope, User2 } from "lucide-react"
 
 import {
     Sidebar,
@@ -16,24 +15,7 @@ import {
 import { useAppSelector } from "@/app/store/hooks"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-
-const items = [
-    {
-        title: "Home",
-        url: "/dashboard",
-        icon: Home,
-    },
-    {
-        title: "Doctors",
-        url: "/doctors",
-        icon: Stethoscope,
-    },
-    {
-        title: "Clinic",
-        url: "/clinic",
-        icon: Settings,
-    },
-]
+import { items } from "@/app/provider/data"
 
 export function AppSidebar() {
     const session = useAppSelector((s) => s.session.value)

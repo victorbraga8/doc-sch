@@ -1,4 +1,5 @@
 import React from "react"
+import { dataProvider } from "../provider/data"
 
 export interface PageContainer {
   children: React.ReactNode
@@ -22,4 +23,12 @@ export interface HeaderContentContainer {
   actions?: HeaderAction[];
   dialog?: DialogBody[];
 }
+
+export interface dp {
+  doctors: HeaderContentContainer;
+  clinics: HeaderContentContainer;
+}
+
+export type DataKeys = keyof typeof dataProvider;
+
 

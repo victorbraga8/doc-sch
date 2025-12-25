@@ -2,8 +2,8 @@
 import { db } from "@/app/db"
 
 export async function List() {
-  // const res = await db.query.clinicsTable.findMany();
-  // console.log("Res: ", res)
+  const res = await db.query.clinicsTable.findMany();
+
   return (
     <>
       <div className="flex flex-row ">
@@ -12,13 +12,13 @@ export async function List() {
             List Server
           </h1>
           <div>
-            {/* <ul>
+            <ul>
               {res ? res.map((r, i) =>
                 <li key={i}>
                   <span className="text-amber-600">{r.name}</span>
                 </li>
               ) : 'No Data'}
-            </ul> */}
+            </ul>
           </div>
         </div>
 
